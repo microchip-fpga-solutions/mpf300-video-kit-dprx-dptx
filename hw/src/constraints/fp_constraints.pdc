@@ -1,0 +1,39 @@
+# Microchip Physical design constraints file
+
+# Version: 2025.1 2025.1.0.14
+
+# Design Name: Loopback_top 
+
+# Input Netlist Format: EDIF 
+
+# Family: PolarFire , Die: MPF300T , Package: FCG1152 , Speed grade: -1 
+
+# Date generated: Wed Jan 28 17:37:04 2026 
+
+
+#
+# Local clock constraints
+#
+
+
+#
+# Region constraints
+#
+
+
+#
+# Core cell constraints
+#
+
+set_location -inst_name PF_XCVR_ERM_C2_0/I_XCVR/LANE0 -fixed true -x 2460 -y 98
+set_location -inst_name PF_XCVR_ERM_C2_0/I_XCVR/LANE2 -fixed true -x 2461 -y 125
+set_location -inst_name DISPLAY_PORT_RX_TOP_0/PF_CCC_C2_0/PF_CCC_C2_0/pll_inst_0 -fixed true -x 0 -y 5
+#set_location -inst_name hsi_txpll_0/hsi_txpll_0/txpll_isnt_0 -fixed true -x 2466 -y 101
+set_location -inst_name DISPLAY_PORT_RX_TOP_0/PF_CCC_C2_0/PF_CCC_C2_0/pll_inst_0_DELAY -fixed true -x 7 -y 4
+#set_location -inst_name DISPLAY_PORT_RX_TOP_0/PF_CCC_C2_0/PF_CCC_C2_0/clkint_0/U0_RGB1 -fixed true -x 1750 -y 122
+set_location -inst_name DISPLAY_PORT_RX_TOP_0/PF_XCVR_REF_CLK_C0_0/PF_XCVR_REF_CLK_C0_0/I_IO -fixed true -x 2466 -y 152
+#set_location -inst_name DISPLAY_PORT_RX_TOP_0/PF_CCC_C2_0/PF_CCC_C2_0/clkint_0 -fixed true -x 1167 -y 162
+set_location -inst_name DISPLAY_PORT_RX_TOP_0/PF_CCC_C2_0/PF_CCC_C2_0/pll_inst_0_1 -fixed true -x 4 -y 4
+set_location -inst_name PF_XCVR_ERM_C2_0/I_XCVR/LANE3 -fixed true -x 2460 -y 152
+#set_location -inst_name DISPLAY_PORT_RX_TOP_0/PF_CCC_C2_0/PF_CCC_C2_0/clkint_0_1 -fixed true -x 15 -y 164
+set_location -inst_name PF_XCVR_ERM_C2_0/I_XCVR/LANE1 -fixed true -x 2460 -y 125

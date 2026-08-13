@@ -1,0 +1,274 @@
+# Microchip I/O Physical Design Constraints file
+
+# User I/O Constraints file 
+
+# Version: 2025.1 2025.1.0.14
+
+# Family: PolarFire , Die: MPF300T , Package: FCG1152
+
+# Date generated: Wed Jan 28 17:37:04 2026 
+
+
+# 
+# User Locked I/O Bank Settings
+# 
+
+
+# 
+# Unlocked I/O Bank Settings
+# The I/O Bank Settings can be locked by directly editing this file
+# or by making changes in the I/O Attribute Editor
+# 
+
+
+# 
+# User Locked I/O settings
+# 
+
+set_io -port_name CAM1_SCL  \
+    -pin_name A18           \
+    -fixed true             \
+    -DIRECTION INOUT
+
+
+set_io -port_name CAM1_SDA  \
+    -pin_name J20           \
+    -fixed true             \
+    -DIRECTION INOUT
+
+
+set_io -port_name CAM_CLK_EN  \
+    -pin_name L25             \
+    -fixed true               \
+    -DIRECTION OUTPUT
+
+
+set_io -port_name CLK_50  \
+    -pin_name AL26        \
+    -fixed true           \
+    -DIRECTION INPUT
+
+
+set_io -port_name CLK_IN  \
+    -pin_name AH24        \
+    -fixed true           \
+    -DIRECTION INPUT
+
+
+set_io -port_name {GPIO_OUT_0[0]}  \
+    -pin_name G17                  \
+    -fixed true                    \
+    -DIRECTION OUTPUT
+
+
+set_io -port_name {GPIO_OUT_0[1]}  \
+    -pin_name K23                  \
+    -fixed true                    \
+    -DIRECTION OUTPUT
+
+
+set_io -port_name {GPIO_OUT_0[2]}  \
+    -pin_name L23                  \
+    -fixed true                    \
+    -DIRECTION OUTPUT
+
+
+set_io -port_name {GPIO_OUT_0[3]}  \
+    -pin_name B25                  \
+    -fixed true                    \
+    -DIRECTION OUTPUT
+
+
+set_io -port_name RX  \
+    -pin_name AL24    \
+    -fixed true       \
+    -DIRECTION INPUT
+
+
+set_io -port_name TX   \
+    -pin_name AL23     \
+    -fixed true        \
+    -DIRECTION OUTPUT
+
+
+set_io -port_name aux_tx_en_o  \
+    -pin_name Y12              \
+    -fixed true                \
+    -DIRECTION OUTPUT
+
+
+set_io -port_name aux_tx_io_o  \
+    -pin_name W14              \
+    -fixed true                \
+    -DIRECTION OUTPUT
+
+
+set_io -port_name dprx_aux_rx_io_i  \
+    -pin_name Y13                   \
+    -fixed true                     \
+    -DIRECTION INPUT
+
+
+set_io -port_name dptx_aux_rx_io_i  \
+    -pin_name Y11                   \
+    -fixed true                     \
+    -DIRECTION INPUT
+
+
+set_io -port_name dptx_aux_tx_en_o  \
+    -pin_name U11                   \
+    -fixed true                     \
+    -DIRECTION OUTPUT
+
+
+set_io -port_name dptx_aux_tx_io_o  \
+    -pin_name U12                   \
+    -fixed true                     \
+    -DIRECTION OUTPUT
+
+
+set_io -port_name dptx_hpd_i  \
+    -pin_name V11             \
+    -fixed true               \
+    -DIRECTION INPUT
+
+
+set_io -port_name hpd_o  \
+    -pin_name V14        \
+    -fixed true          \
+    -DIRECTION OUTPUT
+
+
+
+# 
+# Dedicated Peripheral I/O Settings
+# 
+
+
+# 
+# Unlocked I/O settings
+# The I/Os in this section are unplaced or placed but are not locked
+# the other listed attributes have been applied
+# 
+
+
+#
+#Ports using Dedicated Pins
+
+#
+
+set_io -port_name LANE0_RXD_N  \
+    -pin_name M30              \
+    -DIRECTION INPUT
+
+
+set_io -port_name LANE0_RXD_P  \
+    -pin_name M29              \
+    -DIRECTION INPUT
+
+
+#set_io -port_name LANE0_TXD_N  \
+    #-pin_name N32              \
+    #-DIRECTION OUTPUT
+#
+#
+#set_io -port_name LANE0_TXD_P  \
+    #-pin_name N31              \
+    #-DIRECTION OUTPUT
+
+
+set_io -port_name LANE1_RXD_N  \
+    -pin_name P30              \
+    -DIRECTION INPUT
+
+
+set_io -port_name LANE1_RXD_P  \
+    -pin_name P29              \
+    -DIRECTION INPUT
+
+
+#set_io -port_name LANE1_TXD_N  \
+    #-pin_name P34              \
+    #-DIRECTION OUTPUT
+#
+#
+#set_io -port_name LANE1_TXD_P  \
+    #-pin_name P33              \
+    #-DIRECTION OUTPUT
+
+
+set_io -port_name LANE2_RXD_N  \
+    -pin_name R32              \
+    -DIRECTION INPUT
+
+
+set_io -port_name LANE2_RXD_P  \
+    -pin_name R31              \
+    -DIRECTION INPUT
+
+
+#set_io -port_name LANE2_TXD_N  \
+    #-pin_name T34              \
+    #-DIRECTION OUTPUT
+#
+#
+#set_io -port_name LANE2_TXD_P  \
+    #-pin_name T33              \
+    #-DIRECTION OUTPUT
+
+
+set_io -port_name LANE3_RXD_N  \
+    -pin_name T30              \
+    -DIRECTION INPUT
+
+
+set_io -port_name LANE3_RXD_P  \
+    -pin_name T29              \
+    -DIRECTION INPUT
+
+
+#set_io -port_name LANE3_TXD_N  \
+    #-pin_name U32              \
+    #-DIRECTION OUTPUT
+#
+#
+#set_io -port_name LANE3_TXD_P  \
+    #-pin_name U31              \
+    #-DIRECTION OUTPUT
+
+
+set_io -port_name REF_CLK_PAD_N  \
+    -pin_name N28                \
+    -DIRECTION INPUT
+
+
+set_io -port_name REF_CLK_PAD_P  \
+    -pin_name N27                \
+    -DIRECTION INPUT
+
+
+set_io -port_name TCK  \
+    -pin_name J10      \
+    -DIRECTION INPUT
+
+
+set_io -port_name TDI  \
+    -pin_name K11      \
+    -DIRECTION INPUT
+
+
+set_io -port_name TDO  \
+    -pin_name K9       \
+    -DIRECTION OUTPUT
+
+
+set_io -port_name TMS  \
+    -pin_name J9       \
+    -DIRECTION INPUT
+
+
+set_io -port_name TRSTB  \
+    -pin_name N14        \
+    -DIRECTION INPUT
+
+

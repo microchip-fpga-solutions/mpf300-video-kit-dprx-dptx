@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="295" viewBox="0 175 1040 295" role="img" aria-labelledby="title desc">
+  <title id="title">DisplayPort passthrough demo design</title>
+  <desc id="desc">An unencrypted DisplayPort source is recovered by the DisplayPort receiver and retransmitted on a downstream DisplayPort transmitter to a DisplayPort display. The recovered video is carried from receiver to transmitter in FPGA fabric. The Mi-V processor configures the receiver and transmitter.</desc>
+  <defs>
+    <marker id="v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#0E8378"/></marker>
+    <marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#6A57A6"/></marker>
+    <style>
+      .t{font:700 25px 'Segoe UI',Arial,sans-serif;fill:#152232}
+      .st{font:400 13.5px 'Segoe UI',Arial,sans-serif;fill:#6B7A8D}
+      .bt{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#1B2A3A}
+      .el{font:600 12px 'Segoe UI',Arial,sans-serif;fill:#59697A}
+      .lg{font:400 12px 'Segoe UI',Arial,sans-serif;fill:#6B7A8D}
+      .box{stroke-width:1.6;rx:9}
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1040" height="470" fill="#FFFFFF"/>
+
+  
+
+  <!-- video flow -->
+  <path d="M230,250 H300" fill="none" stroke="#0E8378" stroke-width="2.2" marker-end="url(#v)"/>
+  <path d="M470,250 H540" fill="none" stroke="#0E8378" stroke-width="2.2" marker-end="url(#v)"/>
+  <path d="M710,250 H780" fill="none" stroke="#0E8378" stroke-width="2.2" marker-end="url(#v)"/>
+
+  <!-- Mi-V control -->
+  <path d="M505,360 V330" fill="none" stroke="#6A57A6" stroke-width="1.8" stroke-dasharray="6 5"/>
+  <path d="M385,330 H625" fill="none" stroke="#6A57A6" stroke-width="1.8" stroke-dasharray="6 5"/>
+  <path d="M385,330 V292" fill="none" stroke="#6A57A6" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#c)"/>
+  <path d="M625,330 V292" fill="none" stroke="#6A57A6" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#c)"/>
+
+  <!-- blocks -->
+  <rect class="box" x="60" y="208" width="170" height="84" fill="#F4F6F9" stroke="#AEBCC9"/>
+  <text x="145" y="255" text-anchor="middle" class="bt">DP Source</text>
+
+  <rect class="box" x="300" y="208" width="170" height="84" fill="#EAF7F5" stroke="#2E9C96"/>
+  <text x="385" y="255" text-anchor="middle" class="bt">DisplayPort RX</text>
+
+  <rect class="box" x="540" y="208" width="170" height="84" fill="#EDF3FB" stroke="#4E86C6"/>
+  <text x="625" y="255" text-anchor="middle" class="bt">DisplayPort TX</text>
+
+  <rect class="box" x="780" y="208" width="200" height="84" fill="#F7F9FC" stroke="#9DB0C2"/>
+  <text x="880" y="255" text-anchor="middle" class="bt">DisplayPort Display</text>
+
+  <rect class="box" x="380" y="360" width="250" height="64" fill="#F2EFFA" stroke="#8E7BC4"/>
+  <text x="505" y="398" text-anchor="middle" class="bt">Mi-V Processor</text>
+
+  <text x="505" y="240" text-anchor="middle" class="el">RGB (fabric)</text>
+
+  <!-- legend -->
+  <line x1="720" y1="378" x2="755" y2="378" stroke="#0E8378" stroke-width="2.2"/>
+  <text x="762" y="382" class="lg">video path</text>
+  <line x1="720" y1="401" x2="755" y2="401" stroke="#6A57A6" stroke-width="1.8" stroke-dasharray="6 5"/>
+  <text x="762" y="405" class="lg">Mi-V control</text>
+</svg>

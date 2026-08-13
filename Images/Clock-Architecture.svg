@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="770" viewBox="0 90 950 770" role="img" aria-labelledby="title desc">
+  <title id="title">Clock architecture</title>
+  <desc id="desc">A dedicated 135 MHz reference clock feeds PF_XCVR_REF_CLK_C0 and the shared transceiver quad PF_XCVR_ERM_C2 (4 lanes, HBR2 5.4 Gbps, 40-bit PCS-fabric interface). The transceiver's per-lane recovered clock feeds PF_CCC_C3, whose runtime fabric pixel clock drives the DP RX and DP TX pixel logic. The Mi-V processor configures PF_CCC_C3 through the PF_DRI_C0 bridge. Separate static generators supply control and AUX clocks.</desc>
+  <defs>
+    <marker id="clk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#2C6FB0"/></marker>
+    <marker id="stc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#5B6B7B"/></marker>
+    <marker id="cfg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#C77D2E"/></marker>
+    <style>
+      .t{font:700 25px 'Segoe UI',Arial,sans-serif;fill:#152232}
+      .st{font:400 13.5px 'Segoe UI',Arial,sans-serif;fill:#6B7A8D}
+      .sec{font:700 12px 'Segoe UI',Arial,sans-serif;letter-spacing:1.5px;fill:#93A1B0}
+      .bt{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#1B2A3A}
+      .bs{font:400 12px 'Segoe UI',Arial,sans-serif;fill:#69788A}
+      .mono{font:600 11.5px 'Consolas','Courier New',monospace;fill:#2F4A63}
+      .el{font:600 11.5px 'Segoe UI',Arial,sans-serif;fill:#59697A}
+      .lg{font:400 12px 'Segoe UI',Arial,sans-serif;fill:#6B7A8D}
+      .box{stroke-width:1.6;rx:9}
+    </style>
+  </defs>
+  <rect x="0" y="0" width="950" height="860" fill="#FFFFFF"/>
+
+  
+
+  <text x="40" y="124" class="sec">TRANSCEIVER &amp; RECOVERED PIXEL-CLOCK PATH</text>
+  <line x1="40" y1="136" x2="910" y2="136" stroke="#EAEFF4" stroke-width="1.5"/>
+
+  <!-- reference clock chain -->
+  <path d="M195,190 H240" fill="none" stroke="#2C6FB0" stroke-width="2.2" marker-end="url(#clk)"/>
+  <path d="M410,190 H460" fill="none" stroke="#2C6FB0" stroke-width="2.2" marker-end="url(#clk)"/>
+
+  <!-- recovered clock -> CCC_C3 (clean top-edge entry, no corner collision) -->
+  <path d="M575,240 V270 H360 V300" fill="none" stroke="#2C6FB0" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#clk)"/>
+
+  <!-- CCC_C3 fan-out -->
+  <path d="M480,335 H540" fill="none" stroke="#2C6FB0" stroke-width="2.2"/>
+  <circle cx="540" cy="335" r="4" fill="#2C6FB0"/>
+  <path d="M540,335 V301 H600" fill="none" stroke="#2C6FB0" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#clk)"/>
+  <path d="M540,335 V383 H600" fill="none" stroke="#2C6FB0" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#clk)"/>
+
+  <!-- config arrow: PF_DRI_C0 -> bottom edge of PF_CCC_C3 -->
+  <path d="M345,423 V387" fill="none" stroke="#C77D2E" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#cfg)"/>
+  <path d="M195,458 H240" fill="none" stroke="#C77D2E" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#cfg)"/>
+
+  <!-- REF_CLK_PAD -->
+  <rect class="box" x="40" y="150" width="155" height="80" fill="#F4F6F9" stroke="#AEBCC9"/>
+  <text x="117" y="178" text-anchor="middle" class="bt">Board reference osc.</text>
+  <text x="117" y="198" text-anchor="middle" class="bs">135 MHz, dedicated</text>
+  <text x="117" y="217" text-anchor="middle" class="mono">REF_CLK_PAD_N/P</text>
+
+  <!-- PF_XCVR_REF_CLK_C0 -->
+  <rect class="box" x="240" y="150" width="170" height="80" fill="#F4F6F9" stroke="#AEBCC9"/>
+  <text x="325" y="178" text-anchor="middle" class="bt">PF_XCVR_REF_CLK_C0</text>
+  <text x="325" y="198" text-anchor="middle" class="bs">reference distribution</text>
+  <text x="325" y="217" text-anchor="middle" class="mono">to TX PLL / RX CDR</text>
+
+  <!-- PF_XCVR_ERM_C2 -->
+  <rect class="box" x="460" y="140" width="230" height="100" fill="#EAF7F5" stroke="#2E9C96"/>
+  <text x="575" y="168" text-anchor="middle" class="bt">PF_XCVR_ERM_C2</text>
+  <text x="575" y="188" text-anchor="middle" class="bs">4 lanes · HBR2 5.4 Gbps</text>
+  <text x="575" y="206" text-anchor="middle" class="bs">40-bit PCS-fabric @ 135 MHz</text>
+  <text x="575" y="225" text-anchor="middle" class="mono">LANE3_RX_CLK_R (recovered)</text>
+
+  <!-- PF_CCC_C3 -->
+  <rect class="box" x="240" y="300" width="240" height="90" fill="#EAF2FB" stroke="#2C6FB0"/>
+  <text x="360" y="330" text-anchor="middle" class="bt">PF_CCC_C3</text>
+  <text x="360" y="350" text-anchor="middle" class="bs">runtime fabric pixel clock</text>
+  <text x="360" y="369" text-anchor="middle" class="mono">OUT0_FABCLK_0</text>
+
+  <!-- consumers -->
+  <rect class="box" x="600" y="266" width="220" height="66" fill="#F7F9FC" stroke="#9DB0C2"/>
+  <text x="710" y="294" text-anchor="middle" class="bt">DP RX pixel logic</text>
+  <text x="710" y="315" text-anchor="middle" class="mono">PIXEL_CLK_I</text>
+
+  <rect class="box" x="600" y="350" width="220" height="66" fill="#F7F9FC" stroke="#9DB0C2"/>
+  <text x="710" y="378" text-anchor="middle" class="bt">DP TX video logic</text>
+  <text x="710" y="399" text-anchor="middle" class="mono">vclk_i</text>
+
+  <!-- Mi-V + DRI -->
+  <rect class="box" x="40" y="423" width="155" height="70" fill="#F2EFFA" stroke="#8E7BC4"/>
+  <text x="117" y="454" text-anchor="middle" class="bt">Mi-V processor</text>
+  <text x="117" y="475" text-anchor="middle" class="bs">APB master</text>
+
+  <rect class="box" x="240" y="423" width="220" height="70" fill="#FBF2E5" stroke="#C77D2E"/>
+  <text x="350" y="454" text-anchor="middle" class="bt">PF_DRI_C0</text>
+  <text x="350" y="475" text-anchor="middle" class="bs">APB → DRI bridge</text>
+
+  <text x="380" y="411" text-anchor="middle" class="el">configures C3</text>
+
+  <!-- static section -->
+  <text x="40" y="545" class="sec">STATIC &amp; AUXILIARY CLOCKS</text>
+  <line x1="40" y1="557" x2="910" y2="557" stroke="#EAEFF4" stroke-width="1.5"/>
+
+  <!-- row A: 50MHz -> ccc100m -> {XCVR_CNTL_CLK_0, AUX_CLK_0} -->
+  <path d="M190,637 H240" fill="none" stroke="#5B6B7B" stroke-width="2.2" marker-end="url(#stc)"/>
+  <path d="M390,637 H410" fill="none" stroke="#5B6B7B" stroke-width="2.2"/>
+  <circle cx="410" cy="637" r="4" fill="#5B6B7B"/>
+  <path d="M410,637 V625 H460" fill="none" stroke="#5B6B7B" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#stc)"/>
+  <path d="M410,637 V685 H460" fill="none" stroke="#5B6B7B" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#stc)"/>
+
+  <rect class="box" x="40" y="605" width="150" height="64" fill="#F4F6F9" stroke="#AEBCC9"/>
+  <text x="115" y="633" text-anchor="middle" class="bt">50 MHz board</text>
+  <text x="115" y="653" text-anchor="middle" class="mono">CLK_50</text>
+
+  <rect class="box" x="240" y="600" width="150" height="74" fill="#F4F6F9" stroke="#AEBCC9"/>
+  <text x="315" y="631" text-anchor="middle" class="bt">ccc100m</text>
+  <text x="315" y="651" text-anchor="middle" class="bs">static CCC</text>
+
+  <rect class="box" x="460" y="601" width="270" height="48" fill="#F7F9FC" stroke="#9DB0C2"/>
+  <text x="476" y="621" class="mono">XCVR_CNTL_CLK_0</text>
+  <text x="476" y="639" class="bs">40 MHz · transceiver control</text>
+
+  <rect class="box" x="460" y="661" width="270" height="48" fill="#F7F9FC" stroke="#9DB0C2"/>
+  <text x="476" y="681" class="mono">AUX_CLK_0</text>
+  <text x="476" y="699" class="bs">100 MHz · DP RX / TX AUX</text>
+
+  <!-- row B: 27MHz -> PF_CCC_C0 -> {VIDEO_CLK, PCLK_0} -->
+  <path d="M190,755 H240" fill="none" stroke="#5B6B7B" stroke-width="2.2" marker-end="url(#stc)"/>
+  <path d="M390,755 H410" fill="none" stroke="#5B6B7B" stroke-width="2.2"/>
+  <circle cx="410" cy="755" r="4" fill="#5B6B7B"/>
+  <path d="M410,755 V743 H460" fill="none" stroke="#5B6B7B" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#stc)"/>
+  <path d="M410,755 V803 H460" fill="none" stroke="#5B6B7B" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#stc)"/>
+
+  <rect class="box" x="40" y="723" width="150" height="64" fill="#F4F6F9" stroke="#AEBCC9"/>
+  <text x="115" y="751" text-anchor="middle" class="bt">27 MHz ref</text>
+  <text x="115" y="771" text-anchor="middle" class="mono">CLK_I</text>
+
+  <rect class="box" x="240" y="718" width="150" height="74" fill="#F4F6F9" stroke="#AEBCC9"/>
+  <text x="315" y="749" text-anchor="middle" class="bt">PF_CCC_C0</text>
+  <text x="315" y="769" text-anchor="middle" class="bs">static CCC</text>
+
+  <rect class="box" x="460" y="719" width="270" height="48" fill="#F7F9FC" stroke="#9DB0C2"/>
+  <text x="476" y="739" class="mono">VIDEO_CLK</text>
+  <text x="476" y="757" class="bs">148.5 MHz · base video</text>
+
+  <rect class="box" x="460" y="779" width="270" height="48" fill="#F7F9FC" stroke="#9DB0C2"/>
+  <text x="476" y="799" class="mono">PCLK_0</text>
+  <text x="476" y="817" class="bs">~51.65 MHz · Mi-V + APB</text>
+
+  <!-- legend -->
+  <line x1="790" y1="620" x2="820" y2="620" stroke="#2C6FB0" stroke-width="2.2"/>
+  <text x="827" y="624" class="lg">clock</text>
+  <line x1="790" y1="644" x2="820" y2="644" stroke="#C77D2E" stroke-width="1.8" stroke-dasharray="6 5"/>
+  <text x="827" y="648" class="lg">APB / DRI config</text>
+</svg>

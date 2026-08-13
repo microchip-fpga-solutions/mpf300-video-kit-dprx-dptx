@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="570" viewBox="0 90 1200 570" role="img" aria-labelledby="title desc">
+  <title id="title">Reset architecture</title>
+  <desc id="desc">Initialization and lock sources feed dedicated CORERESET instances that generate the active-low fabric reset nets consumed across Loopback_top. CORERESET_PF_C3 requires both DEVICE_INIT_DONE and the CCC lock before it releases its reset. CORERESET_PF_C0's clock and lock both come from PF_CCC_C3, the same dynamic pixel-clock CCC used for video. The shared transceiver quad's per-lane resets are exported by DISPLAY_PORT_RX_TOP and PF_DRI_C0, both already reset from FABRIC_RESET_N_2 -- not by a direct path from PF_INIT_MONITOR. PF_INIT_MONITOR's XCVR_INIT_DONE output is generated but not consumed in this design. Exact RTL port names for each consumer are listed in the accompanying Reset Signals table.</desc>
+  <defs>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#2E8B57"/></marker>
+    <marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#5B6B7B"/></marker>
+    <style>
+      .t{font:700 25px 'Segoe UI',Arial,sans-serif;fill:#152232}
+      .st{font:400 13.5px 'Segoe UI',Arial,sans-serif;fill:#6B7A8D}
+      .sec{font:700 12px 'Segoe UI',Arial,sans-serif;letter-spacing:1px;fill:#93A1B0}
+      .bt{font:700 14.5px 'Segoe UI',Arial,sans-serif;fill:#1B2A3A}
+      .bs{font:400 12px 'Segoe UI',Arial,sans-serif;fill:#69788A}
+      .mono{font:600 11.5px 'Consolas','Courier New',monospace;fill:#2F4A63}
+      .el{font:600 11px 'Segoe UI',Arial,sans-serif;fill:#59697A}
+      .lg{font:400 12px 'Segoe UI',Arial,sans-serif;fill:#6B7A8D}
+      .box{stroke-width:1.6;rx:9}
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1200" height="660" fill="#FFFFFF"/>
+
+  
+
+  <text x="40" y="124" class="sec">INIT &amp; LOCK SOURCES</text>
+  <text x="480" y="124" class="sec">CORERESET INSTANCES</text>
+  <text x="830" y="124" class="sec">CONSUMERS IN LOOPBACK_TOP</text>
+  <line x1="40" y1="138" x2="1160" y2="138" stroke="#EAEFF4" stroke-width="1.5"/>
+
+  <!-- lock/init arrows (slate) -->
+  <path d="M290,200 H420 V190 H480" fill="none" stroke="#5B6B7B" stroke-width="2" stroke-linejoin="round" marker-end="url(#s)"/>
+  <path d="M290,304 H310" fill="none" stroke="#5B6B7B" stroke-width="2"/>
+  <circle cx="310" cy="304" r="4" fill="#5B6B7B"/>
+  <path d="M310,304 V220 H480" fill="none" stroke="#5B6B7B" stroke-width="2" stroke-linejoin="round" marker-end="url(#s)"/>
+  <path d="M310,304 H460 V360 H480" fill="none" stroke="#5B6B7B" stroke-width="2" stroke-linejoin="round" marker-end="url(#s)"/>
+  <path d="M290,408 H460 V504 H480" fill="none" stroke="#5B6B7B" stroke-width="2" stroke-linejoin="round" marker-end="url(#s)"/>
+
+  <!-- reset-release arrows (green), col2 -> col3 -->
+  <path d="M740,212 H790 V208 H830" fill="none" stroke="#2E8B57" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#g)"/>
+  <path d="M740,360 H790 V384 H830" fill="none" stroke="#2E8B57" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#g)"/>
+  <path d="M740,504 H790 V472 H830" fill="none" stroke="#2E8B57" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#g)"/>
+
+  <!-- local col3 arrow: DisplayPort RX / Mi-V reset release -> XCVR lane resets -->
+  <path d="M995,240 V264" fill="none" stroke="#2E8B57" stroke-width="2.2" marker-end="url(#g)"/>
+
+  <!-- sources -->
+  <rect class="box" x="40" y="168" width="250" height="64" fill="#EAF2FB" stroke="#2C6FB0"/>
+  <text x="60" y="196" class="bt">PF_INIT_MONITOR_C0</text>
+  <text x="60" y="216" class="mono">DEVICE_INIT_DONE</text>
+
+  <rect class="box" x="40" y="272" width="250" height="64" fill="#F4F6F9" stroke="#AEBCC9"/>
+  <text x="60" y="300" class="bt">PF_CCC_C0</text>
+  <text x="60" y="320" class="bs">video reference CCC</text>
+
+  <rect class="box" x="40" y="376" width="250" height="64" fill="#EAF2FB" stroke="#2C6FB0"/>
+  <text x="60" y="404" class="bt">PF_CCC_C3</text>
+  <text x="60" y="424" class="bs">dynamic pixel-clock CCC</text>
+
+  <!-- CORERESET instances -->
+  <rect class="box" x="480" y="168" width="260" height="88" fill="#ECF6EF" stroke="#46A06E"/>
+  <text x="500" y="196" class="bt">CORERESET_PF_C3</text>
+  <text x="500" y="216" class="bs">clk PCLK_0 · init + CCC lock</text>
+  <text x="500" y="240" class="mono">→ FABRIC_RESET_N_2</text>
+
+  <rect class="box" x="480" y="316" width="260" height="88" fill="#ECF6EF" stroke="#46A06E"/>
+  <text x="500" y="344" class="bt">CORERESET_PF_C2</text>
+  <text x="500" y="364" class="bs">clk VIDEO_CLK · in CCC lock</text>
+  <text x="500" y="388" class="mono">→ FABRIC_RESET_N_1</text>
+
+  <rect class="box" x="480" y="460" width="260" height="88" fill="#ECF6EF" stroke="#46A06E"/>
+  <text x="500" y="488" class="bt">CORERESET_PF_C0</text>
+  <text x="500" y="508" class="bs">clk/lock from PF_CCC_C3</text>
+  <text x="500" y="532" class="mono">→ FABRIC_RESET_retimer</text>
+
+  <!-- consumers -->
+  <rect class="box" x="830" y="176" width="330" height="64" fill="#F7F9FC" stroke="#9DB0C2"/>
+  <text x="850" y="204" class="bt">DisplayPort RX &amp; Mi-V / APB reset</text>
+  <text x="850" y="224" class="mono">← FABRIC_RESET_N_2</text>
+
+  <rect class="box" x="830" y="264" width="330" height="64" fill="#EAF2FB" stroke="#2C6FB0"/>
+  <text x="850" y="292" class="bt">PF_XCVR_ERM_C2 — lane resets</text>
+  <text x="850" y="312" class="bs">via DisplayPort RX &amp; DRI reset release</text>
+
+  <rect class="box" x="830" y="352" width="330" height="64" fill="#F7F9FC" stroke="#9DB0C2"/>
+  <text x="850" y="380" class="bt">DisplayPort TX link reset</text>
+  <text x="850" y="400" class="mono">← FABRIC_RESET_N_1</text>
+
+  <rect class="box" x="830" y="440" width="330" height="64" fill="#F7F9FC" stroke="#9DB0C2"/>
+  <text x="850" y="468" class="bt">Video-path retimer reset</text>
+  <text x="850" y="488" class="mono">← FABRIC_RESET_retimer</text>
+
+  <!-- edge labels -->
+  <text x="300" y="160" class="el">DEVICE_INIT_DONE</text>
+  <text x="313" y="296" class="el">CCC lock</text>
+  <text x="300" y="398" class="el">PIX_CLK / PIX_PLL_LOCK</text>
+
+  <line x1="40" y1="588" x2="1160" y2="588" stroke="#EAEFF4" stroke-width="1.5"/>
+  <text x="40" y="612" class="lg">Green = reset-release path · all FABRIC_RESET_* nets are active-low. Exact RTL port names are listed in Table 10.</text>
+  <text x="40" y="632" class="lg">XCVR_INIT_DONE is generated by PF_INIT_MONITOR but has no consumer in the current top-level netlist.</text>
+</svg>
