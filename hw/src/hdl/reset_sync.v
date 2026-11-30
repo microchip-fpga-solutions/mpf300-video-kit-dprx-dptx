@@ -24,34 +24,37 @@
 ***************************************************************************************************************************/
 `timescale 1ns/1ns
 
-module reset_sync_d(
-    clk_i                   ,
-    rst_n_i                 ,
-    rst_n_o                 
+module reset_sync_d
+(
+    input  clk_i 	,  	// input clock 
+    input  rst_n_i  ,   // active low asynchronous reset input 
+    output rst_n_o      // active low reset output
 ) ;
 
-// ---------------------------------------------------------------------------
-// ports
-// ---------------------------------------------------------------------------
-input                           clk_i                   ;        // input clock 
-input                           rst_n_i                 ;		 // active low asynchronous reset input 
-output                          rst_n_o                 ; 		 // active low reset output
-
-reg                             rst_n_o                 ;
-reg                             reg0                    ;
-reg                             reg1                    ;
-// Registering the Resets
-always @(posedge clk_i or negedge rst_n_i) begin
-    if(rst_n_i == 1'b0) begin
-        reg0    <= 1'd0 ;
-        reg1    <= 1'd0 ;
-        rst_n_o <= 1'd0 ;
-    end
-    else begin
-        reg0    <= 1'b1 ;
-        reg1    <= reg0 ;
-        rst_n_o <= reg1 ;
-    end
+/************************************************************************************************************
+ Wire and Register declarations
+************************************************************************************************************/
+ reg   rst_n_o;
+ reg   reg0   ;
+ reg   reg1   ;
+/************************************************************************************************************
+ Synchronous blocks
+************************************************************************************************************/
+// Dual-FF reset synchronizer on clk_i: async-assert, sync-deassert of rst_n_o after rst_n_i releases.
+always @(posedge clk_i or negedge rst_n_i) 
+begin
+	if(rst_n_i == 1'b0) 
+		begin
+			reg0    <= 1'd0 ;
+			reg1    <= 1'd0 ;
+			rst_n_o <= 1'd0 ;
+		end
+    else 
+		begin
+			reg0    <= 1'b1 ;
+			reg1    <= reg0 ;
+			rst_n_o <= reg1 ;
+		end
 end
 
 endmodule

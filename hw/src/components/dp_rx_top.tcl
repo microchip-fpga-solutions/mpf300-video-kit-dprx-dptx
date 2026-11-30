@@ -21,7 +21,8 @@ sd_create_scalar_port -sd_name ${sd_name} -port_name {prst_n_i} -port_direction 
 sd_create_scalar_port -sd_name ${sd_name} -port_name {psel_i} -port_direction {IN}
 sd_create_scalar_port -sd_name ${sd_name} -port_name {pwrite_i} -port_direction {IN}
 
-sd_create_scalar_port -sd_name ${sd_name} -port_name {AXI4Stream_Initiator_IF_Audio_AUDIO_TVALID_O} -port_direction {OUT}
+sd_create_scalar_port -sd_name ${sd_name} -port_name {AUDIO_TVALID_O} -port_direction {OUT}
+sd_create_scalar_port -sd_name ${sd_name} -port_name {H_SYNC_O} -port_direction {OUT}
 sd_create_scalar_port -sd_name ${sd_name} -port_name {aux_tx_en_o} -port_direction {OUT}
 sd_create_scalar_port -sd_name ${sd_name} -port_name {aux_tx_io_o} -port_direction {OUT}
 sd_create_scalar_port -sd_name ${sd_name} -port_name {hpd_o} -port_direction {OUT}
@@ -40,9 +41,9 @@ sd_create_bus_port -sd_name ${sd_name} -port_name {paddr_i} -port_direction {IN}
 sd_create_bus_port -sd_name ${sd_name} -port_name {pwdata_i} -port_direction {IN} -port_range {[31:0]}
 sd_create_bus_port -sd_name ${sd_name} -port_name {xcvr_rx_ready_i} -port_direction {IN} -port_range {[3:0]}
 
-sd_create_bus_port -sd_name ${sd_name} -port_name {AXI4Stream_Initiator_IF_Audio_AUDIO_TDATA_O} -port_direction {OUT} -port_range {[23:0]}
-sd_create_bus_port -sd_name ${sd_name} -port_name {AXI4Stream_Initiator_IF_Audio_AUDIO_TID_O} -port_direction {OUT} -port_range {[3:0]}
-sd_create_bus_port -sd_name ${sd_name} -port_name {AXI4Stream_Initiator_IF_Audio_AUDIO_TLAST_O} -port_direction {OUT} -port_range {[3:0]}
+sd_create_bus_port -sd_name ${sd_name} -port_name {AUDIO_TDATA_O} -port_direction {OUT} -port_range {[23:0]}
+sd_create_bus_port -sd_name ${sd_name} -port_name {AUDIO_TID_O} -port_direction {OUT} -port_range {[3:0]}
+sd_create_bus_port -sd_name ${sd_name} -port_name {AUDIO_TLAST_O} -port_direction {OUT} -port_range {[3:0]}
 sd_create_bus_port -sd_name ${sd_name} -port_name {pixel_data_o} -port_direction {OUT} -port_range {[191:0]}
 sd_create_bus_port -sd_name ${sd_name} -port_name {prdata_o} -port_direction {OUT} -port_range {[31:0]}
 sd_create_bus_port -sd_name ${sd_name} -port_name {pslverr_o} -port_direction {OUT} -port_range {[1:0]}
@@ -60,10 +61,10 @@ sd_create_bif_port -sd_name ${sd_name} -port_name {APB_Slave_IF} -port_bif_vlnv 
 "PSLVERR:pslverr_o" } 
 
 sd_create_bif_port -sd_name ${sd_name} -port_name {AXI4Stream_Initiator_IF_Audio} -port_bif_vlnv {AMBA:AMBA4:AXI4Stream:r0p0_1} -port_bif_role {master} -port_bif_mapping {\
-"TVALID:AXI4Stream_Initiator_IF_Audio_AUDIO_TVALID_O" \
-"TDATA:AXI4Stream_Initiator_IF_Audio_AUDIO_TDATA_O" \
-"TLAST:AXI4Stream_Initiator_IF_Audio_AUDIO_TLAST_O" \
-"TID:AXI4Stream_Initiator_IF_Audio_AUDIO_TID_O" } 
+"TVALID:AUDIO_TVALID_O" \
+"TDATA:AUDIO_TDATA_O" \
+"TLAST:AUDIO_TLAST_O" \
+"TID:AUDIO_TID_O" } 
 
 # Add CorePCS_C0_0 instance
 sd_instantiate_component -sd_name ${sd_name} -component_name {CorePCS_C0} -instance_name {CorePCS_C0_0}
@@ -184,6 +185,7 @@ sd_connect_pins -sd_name ${sd_name} -pin_names {"CorePCS_C0_0_2:EPCS_RxERR" "dpr
 sd_connect_pins -sd_name ${sd_name} -pin_names {"CorePCS_C0_0_3:ALIGNED" "dprx_10b_err_sync_3:aligned_i" }
 sd_connect_pins -sd_name ${sd_name} -pin_names {"CorePCS_C0_0_3:EPCS_RxCLK" "dp_receiver_0:LANE3_RXCLK_I" "dprx_10b_err_sync_3:dpclk_i" "dprx_10b_lane_mux_0:lane_3_clk_i" "dprx_lane3_rxclk" "reset_sync_3:clk_i" }
 sd_connect_pins -sd_name ${sd_name} -pin_names {"CorePCS_C0_0_3:EPCS_RxERR" "dprx_10b_err_sync_3:rxerr_i" }
+sd_connect_pins -sd_name ${sd_name} -pin_names {"H_SYNC_O" "dp_receiver_0:H_SYNC_O" }
 sd_connect_pins -sd_name ${sd_name} -pin_names {"PIXEL_CLK_I" "dp_receiver_0:PIXEL_CLK_I" }
 sd_connect_pins -sd_name ${sd_name} -pin_names {"RESETN_I" "dp_receiver_0:RESETN_I" }
 sd_connect_pins -sd_name ${sd_name} -pin_names {"aux_tx_en_o" "dp_receiver_0:AUX_TX_EN_O" }

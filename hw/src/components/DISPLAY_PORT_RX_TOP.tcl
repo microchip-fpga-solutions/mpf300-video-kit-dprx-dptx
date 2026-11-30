@@ -33,6 +33,7 @@ sd_create_scalar_port -sd_name ${sd_name} -port_name {APB_Slave_IF_RX_pready_o} 
 sd_create_scalar_port -sd_name ${sd_name} -port_name {AXI4Stream_Initiator_IF_Audio_AUDIO_TVALID_O} -port_direction {OUT}
 sd_create_scalar_port -sd_name ${sd_name} -port_name {CDR_REF_CLK} -port_direction {OUT}
 sd_create_scalar_port -sd_name ${sd_name} -port_name {CTRL_ARST_N} -port_direction {OUT}
+sd_create_scalar_port -sd_name ${sd_name} -port_name {H_SYNC_O} -port_direction {OUT}
 sd_create_scalar_port -sd_name ${sd_name} -port_name {LANE_REF_CLK} -port_direction {OUT}
 sd_create_scalar_port -sd_name ${sd_name} -port_name {PCS_ARST_N} -port_direction {OUT}
 sd_create_scalar_port -sd_name ${sd_name} -port_name {PLL0_DRI_DRI_INTERRUPT_0} -port_direction {OUT}
@@ -61,12 +62,18 @@ sd_create_bus_port -sd_name ${sd_name} -port_name {AXI4Stream_Initiator_IF_Audio
 sd_create_bus_port -sd_name ${sd_name} -port_name {AXI4Stream_Initiator_IF_Audio_AUDIO_TID_O} -port_direction {OUT} -port_range {[3:0]}
 sd_create_bus_port -sd_name ${sd_name} -port_name {AXI4Stream_Initiator_IF_Audio_AUDIO_TLAST_O} -port_direction {OUT} -port_range {[3:0]}
 sd_create_bus_port -sd_name ${sd_name} -port_name {PLL0_DRI_DRI_RDATA_0} -port_direction {OUT} -port_range {[32:0]}
-sd_create_bus_port -sd_name ${sd_name} -port_name {b_o} -port_direction {OUT} -port_range {[31:0]}
-sd_create_bus_port -sd_name ${sd_name} -port_name {g_o} -port_direction {OUT} -port_range {[31:0]}
-sd_create_bus_port -sd_name ${sd_name} -port_name {r_o} -port_direction {OUT} -port_range {[31:0]}
+sd_create_bus_port -sd_name ${sd_name} -port_name {dptx_pixel_data_o} -port_direction {OUT} -port_range {[95:0]}
 
 
 # Create top level Bus interface Ports
+sd_create_bif_port -sd_name ${sd_name} -port_name {PLL0_DRI} -port_bif_vlnv {Actel:busdef.dri:PF_DRI:1.0} -port_bif_role {slave} -port_bif_mapping {\
+"DRI_CLK:PLL0_DRI_DRI_CLK_0" \
+"DRI_ARST_N:PLL0_DRI_DRI_ARST_N_0" \
+"DRI_CTRL:PLL0_DRI_DRI_CTRL_0" \
+"DRI_RDATA:PLL0_DRI_DRI_RDATA_0" \
+"DRI_WDATA:PLL0_DRI_DRI_WDATA_0" \
+"DRI_INTERRUPT:PLL0_DRI_DRI_INTERRUPT_0" } 
+
 sd_create_bif_port -sd_name ${sd_name} -port_name {APB_Slave_IF_RX} -port_bif_vlnv {AMBA:AMBA2:APB:r0p0} -port_bif_role {slave} -port_bif_mapping {\
 "PADDR:APB_Slave_IF_RX_paddr_i" \
 "PSELx:APB_Slave_IF_RX_psel_i" \
@@ -82,14 +89,6 @@ sd_create_bif_port -sd_name ${sd_name} -port_name {AXI4Stream_Initiator_IF_Audio
 "TDATA:AXI4Stream_Initiator_IF_Audio_AUDIO_TDATA_O" \
 "TLAST:AXI4Stream_Initiator_IF_Audio_AUDIO_TLAST_O" \
 "TID:AXI4Stream_Initiator_IF_Audio_AUDIO_TID_O" } 
-
-sd_create_bif_port -sd_name ${sd_name} -port_name {PLL0_DRI} -port_bif_vlnv {Actel:busdef.dri:PF_DRI:1.0} -port_bif_role {slave} -port_bif_mapping {\
-"DRI_CLK:PLL0_DRI_DRI_CLK_0" \
-"DRI_ARST_N:PLL0_DRI_DRI_ARST_N_0" \
-"DRI_CTRL:PLL0_DRI_DRI_CTRL_0" \
-"DRI_RDATA:PLL0_DRI_DRI_RDATA_0" \
-"DRI_WDATA:PLL0_DRI_DRI_WDATA_0" \
-"DRI_INTERRUPT:PLL0_DRI_DRI_INTERRUPT_0" } 
 
 # Add AND2_0 instance
 sd_instantiate_macro -sd_name ${sd_name} -macro_name {AND2} -instance_name {AND2_0}
@@ -110,8 +109,8 @@ sd_create_pin_slices -sd_name ${sd_name} -pin_name {dp_rx_top_0:xcvr_rx_ready_i}
 
 
 
-# Add dprx_pixel_out_0 instance
-sd_instantiate_hdl_module -sd_name ${sd_name} -hdl_module_name {dprx_pixel_out} -hdl_file {hdl\dprx_pixel_out.v} -instance_name {dprx_pixel_out_0}
+# Add dprx_to_legacy_dptx_pixel_adapter_0 instance
+sd_instantiate_hdl_module -sd_name ${sd_name} -hdl_module_name {dprx_to_legacy_dptx_pixel_adapter} -hdl_file {hdl\dprx_to_legacy_dptx_pixel_adapter.v} -instance_name {dprx_to_legacy_dptx_pixel_adapter_0}
 
 
 
@@ -137,6 +136,7 @@ sd_connect_pins -sd_name ${sd_name} -pin_names {"AND2_0:Y" "PCS_ARST_N" }
 sd_connect_pins -sd_name ${sd_name} -pin_names {"AND2_1:Y" "PMA_ARST_N" }
 sd_connect_pins -sd_name ${sd_name} -pin_names {"CDR_REF_CLK" "PF_XCVR_REF_CLK_C0_0:REF_CLK" }
 sd_connect_pins -sd_name ${sd_name} -pin_names {"CTRL_ARST_N" "reset_sync_rx_d_0:rst_n_o" }
+sd_connect_pins -sd_name ${sd_name} -pin_names {"H_SYNC_O" "dp_rx_top_0:H_SYNC_O" }
 sd_connect_pins -sd_name ${sd_name} -pin_names {"LANE_REF_CLK" "PF_CCC_C2_0:OUT0_FABCLK_0" }
 sd_connect_pins -sd_name ${sd_name} -pin_names {"PF_CCC_C2_0:REF_CLK_0" "PF_XCVR_REF_CLK_C0_0:FAB_REF_CLK" }
 sd_connect_pins -sd_name ${sd_name} -pin_names {"PF_XCVR_REF_CLK_C0_0:REF_CLK_PAD_N" "REF_CLK_PAD_N" }
@@ -163,14 +163,12 @@ sd_connect_pins -sd_name ${sd_name} -pin_names {"dp_rx_top_0:xcvr_rx_ready_i[2:2
 sd_connect_pins -sd_name ${sd_name} -pin_names {"dp_rx_top_0:xcvr_rx_ready_i[3:3]" "xcvr_rx_ready_i_3" }
 
 # Add bus net connections
-sd_connect_pins -sd_name ${sd_name} -pin_names {"b_o" "dprx_pixel_out_0:b_o" }
 sd_connect_pins -sd_name ${sd_name} -pin_names {"dp_rx_top_0:dprx_lane0_rxdata" "dprx_lane0_rxdata" }
 sd_connect_pins -sd_name ${sd_name} -pin_names {"dp_rx_top_0:dprx_lane1_rxdata" "dprx_lane1_rxdata" }
 sd_connect_pins -sd_name ${sd_name} -pin_names {"dp_rx_top_0:dprx_lane2_rxdata" "dprx_lane2_rxdata" }
 sd_connect_pins -sd_name ${sd_name} -pin_names {"dp_rx_top_0:dprx_lane3_rxdata" "dprx_lane3_rxdata" }
-sd_connect_pins -sd_name ${sd_name} -pin_names {"dp_rx_top_0:pixel_data_o" "dprx_pixel_out_0:din_i" }
-sd_connect_pins -sd_name ${sd_name} -pin_names {"dprx_pixel_out_0:g_o" "g_o" }
-sd_connect_pins -sd_name ${sd_name} -pin_names {"dprx_pixel_out_0:r_o" "r_o" }
+sd_connect_pins -sd_name ${sd_name} -pin_names {"dp_rx_top_0:pixel_data_o" "dprx_to_legacy_dptx_pixel_adapter_0:dprx_pixel_data_i" }
+sd_connect_pins -sd_name ${sd_name} -pin_names {"dprx_to_legacy_dptx_pixel_adapter_0:dptx_pixel_data_o" "dptx_pixel_data_o" }
 
 # Add bus interface net connections
 sd_connect_pins -sd_name ${sd_name} -pin_names {"APB_Slave_IF_RX" "dp_rx_top_0:APB_Slave_IF" }

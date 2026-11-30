@@ -1,8 +1,8 @@
-# Hardware — DisplayPort Rx to Tx Passthrough Design
+# Hardware — DisplayPort Rx to DisplayPort Tx + HDMI Tx Passthrough Design
 
-This folder contains the Tcl scripts and source files needed to regenerate the Libero® SoC project for the DisplayPort Rx to Tx Passthrough Design on the PolarFire® Video Kit (MPF300T-1FCG1152E).
+This folder contains the Tcl scripts and source files needed to regenerate the Libero® SoC project for the DisplayPort Rx to DisplayPort Tx + HDMI Tx Passthrough Design on the PolarFire® Video Kit (MPF300T-1FCG1152E).
 
-The design receives a DisplayPort stream on the sink connector, recovers the pixel clock and Main Stream Attributes, and retransmits the stream on the source connector. A Mi-V RV32 soft processor runs the firmware that handles AUX/HPD on both channels, link training, MSA pass-through, and pixel-clock genlock.
+The design receives a DisplayPort stream on the sink connector, recovers the pixel clock and Main Stream Attributes, and simultaneously retransmits the stream on the DisplayPort source connector and the on-board HDMI Tx connector. A Mi-V RV32 soft processor runs the firmware that handles AUX/HPD on both DisplayPort channels, DisplayPort link training, MSA pass-through, pixel-clock genlock, HDMI TX bring-up over AXI4-Lite, HDMI VIC / audio-CTS-selector maintenance, and the runtime HDMI TX_PLL DRI two-point switch.
 
 ## Validation Environment
 
@@ -24,20 +24,21 @@ hw/
 │   ├── 4_implement_design.tcl          Runs synthesis, place-and-route, verifies timing
 │   ├── 5_program_design.tcl            Generates the FlashPro Express programming job file
 │   ├── cfg/
-│   │   └── SNVM_DPRX_DPTX.cfg          Design-initialization client for the Mi-V program memory
-│   ├── components/                     Per-IP configuration Tcls (DisplayPort Rx/Tx, XCVR, CCC, MIV, …)
+│   │   └── SNVM_DPRX_DPTX_HDMITX.cfg   Design-initialization client for the Mi-V program memory
+│   ├── components/                     Per-IP configuration Tcls (DisplayPort Rx/Tx, HDMI Tx, XCVR, CCC, MIV, …)
 │   ├── constraints/
 │   │   ├── fp_constraints.pdc          Floorplan constraints (transceiver lane and PLL placement)
 │   │   ├── io_constraints.pdc          I/O placement and standards
 │   │   └── timing_constraints.sdc      Timing constraints
 │   ├── hdl/
+│   │   ├── apb3_cts.v                              APB3 slave: HDMI ACR CTS lookup and VIC selector
 │   │   ├── dprx_10b_err_sync.v
-│   │   ├── dprx_pixel_out.v
+│   │   ├── dprx_to_legacy_dptx_pixel_adapter.v     Combinational 192-bit DPRX → 12·BPC DPTX pixel-bus adapter
 │   │   ├── lane_inversion.v
 │   │   ├── reset_sync.v
 │   │   └── reset_sync_rx.v
 │   └── softconsole/
-│       └── dprx_dptx_passthrough.hex   Pre-built Mi-V firmware image
+│       └── dprx_dptx_hdmi_passthrough.hex  Pre-built Mi-V firmware image
 |
 ```
 

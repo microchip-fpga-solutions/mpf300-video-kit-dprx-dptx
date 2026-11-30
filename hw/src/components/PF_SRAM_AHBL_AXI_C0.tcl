@@ -23,10 +23,10 @@ create_and_configure_core -core_vlnv "Actel:SystemBuilder:PF_SRAM_AHBL_AXI:$PF_S
 "INIT_RAM:F" \
 "LPM_HINT:0" \
 "PIPELINE_OPTIONS:1" \
-"RDEPTH:16384" \
+"RDEPTH:32768" \
 "RESET_TYPE:ASYNCHRONOUS" \
 "RWIDTH:40" \
 "USE_NATIVE_INTERFACE:F" \
-"WDEPTH:16384" \
+"WDEPTH:32768" \
 "WWIDTH:40" }
 # Exporting Component Description of PF_SRAM_AHBL_AXI_C0 to TCL done

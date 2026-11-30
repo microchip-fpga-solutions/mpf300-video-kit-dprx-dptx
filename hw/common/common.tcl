@@ -11,7 +11,9 @@
 #--- DirectCore
 set COREAHBL2AHBL_BRIDGEver {2.2.100}
 set COREAHBTOAPB3ver        {3.2.101}
+set COREAXI4INTERCONNECTver {2.9.100}
 set COREAXITOAHBLver        {3.6.101}
+set COREFIFOver             {4.0.139}
 set COREI2Cver              {7.2.101}
 set COREJTAGDEBUGver        {4.0.100}
 set CORERESET_PFver         {2.3.100}
@@ -23,9 +25,10 @@ set CoreUARTapbver          {5.7.100}
 
 #--- SgCore
 set PF_CCCver               {2.2.222}
-set PF_CRYPTOver            {1.0.110}
+set PF_CRYPTOver            {1.0.111}
 set PF_DRIver               {1.1.104}
 set PF_INIT_MONITORver      {2.0.308}
+set PF_SYSTEM_SERVICESver   {3.0.104}
 set PF_TX_PLLver            {2.0.304}
 set PF_XCVR_REF_CLKver      {1.0.103}
 
@@ -34,8 +37,9 @@ set PF_SRAM_AHBL_AXIver     {1.2.116}
 set PF_XCVR_ERMver          {3.1.206}
 
 #--- Solution cores / processor
-set dp_receiverver          {2.3.1}
+set dp_receiverver          {2.3.2}
 set dp_transmitterver       {2.2.0}
+set HDMI_TXver              {5.7.0}
 set MIV_RV32ver             {3.1.200}
 
 #--- IP catalog repositories

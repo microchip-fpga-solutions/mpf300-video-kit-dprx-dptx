@@ -13,7 +13,7 @@ create_and_configure_core -core_vlnv "Actel:DirectCore:CoreAPB3:$CoreAPB3ver" -c
 "APBSLOT6ENABLE:false"  \
 "APBSLOT7ENABLE:false"  \
 "APBSLOT8ENABLE:true"  \
-"APBSLOT9ENABLE:false"  \
+"APBSLOT9ENABLE:true"  \
 "APBSLOT10ENABLE:false"  \
 "APBSLOT11ENABLE:false"  \
 "APBSLOT12ENABLE:false"  \

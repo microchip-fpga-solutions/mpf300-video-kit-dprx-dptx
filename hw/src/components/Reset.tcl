@@ -6,42 +6,48 @@ create_smartdesign -sd_name ${sd_name}
 auto_promote_pad_pins -promote_all 0
 
 # Create top level Scalar Ports
-sd_create_scalar_port -sd_name ${sd_name} -port_name {CLK_1} -port_direction {IN}
-sd_create_scalar_port -sd_name ${sd_name} -port_name {CLK_2} -port_direction {IN}
-sd_create_scalar_port -sd_name ${sd_name} -port_name {PIX_CLK} -port_direction {IN}
-sd_create_scalar_port -sd_name ${sd_name} -port_name {PIX_PLL_LOCK} -port_direction {IN}
-sd_create_scalar_port -sd_name ${sd_name} -port_name {PLL_LOCK_0} -port_direction {IN}
-sd_create_scalar_port -sd_name ${sd_name} -port_name {PLL_LOCK_2} -port_direction {IN}
+sd_create_scalar_port -sd_name ${sd_name} -port_name {DP_RX_PIXEL_CLK_I} -port_direction {IN}
+sd_create_scalar_port -sd_name ${sd_name} -port_name {DP_RX_PIX_CLK_PLL} -port_direction {IN}
+sd_create_scalar_port -sd_name ${sd_name} -port_name {DP_RX_XCVR_CLK_PLL} -port_direction {IN}
+sd_create_scalar_port -sd_name ${sd_name} -port_name {DP_RX_XCVR_CLK} -port_direction {IN}
+sd_create_scalar_port -sd_name ${sd_name} -port_name {EXT_RST_N} -port_direction {IN}
+sd_create_scalar_port -sd_name ${sd_name} -port_name {HDMI_TX_CLK_PLL} -port_direction {IN}
+sd_create_scalar_port -sd_name ${sd_name} -port_name {HDMI_TX_XCVR_CLK} -port_direction {IN}
+sd_create_scalar_port -sd_name ${sd_name} -port_name {PCLK_PLL} -port_direction {IN}
+sd_create_scalar_port -sd_name ${sd_name} -port_name {PCLK} -port_direction {IN}
+sd_create_scalar_port -sd_name ${sd_name} -port_name {RX_READY} -port_direction {IN}
 
-sd_create_scalar_port -sd_name ${sd_name} -port_name {DEVICE_INIT_DONE} -port_direction {OUT}
-sd_create_scalar_port -sd_name ${sd_name} -port_name {FABRIC_RESET_N_1} -port_direction {OUT}
-sd_create_scalar_port -sd_name ${sd_name} -port_name {FABRIC_RESET_N_2} -port_direction {OUT}
-sd_create_scalar_port -sd_name ${sd_name} -port_name {FABRIC_RESET_retimer} -port_direction {OUT}
+sd_create_scalar_port -sd_name ${sd_name} -port_name {DP_RX_FABRIC_RESET_N_I} -port_direction {OUT}
+sd_create_scalar_port -sd_name ${sd_name} -port_name {DP_RX_PIXEL_RESET_N_I} -port_direction {OUT}
+sd_create_scalar_port -sd_name ${sd_name} -port_name {HDMI_TX_FABRIC_RESET_N_I} -port_direction {OUT}
+sd_create_scalar_port -sd_name ${sd_name} -port_name {PRSTN_I} -port_direction {OUT}
 sd_create_scalar_port -sd_name ${sd_name} -port_name {XCVR_INIT_DONE} -port_direction {OUT}
+
+
+
+# Add AND2_0 instance
+sd_instantiate_macro -sd_name ${sd_name} -macro_name {AND2} -instance_name {AND2_0}
 
 
 
 # Add CORERESET_PF_C0_0 instance
 sd_instantiate_component -sd_name ${sd_name} -component_name {CORERESET_PF_C0} -instance_name {CORERESET_PF_C0_0}
-sd_connect_pins_to_constant -sd_name ${sd_name} -pin_names {CORERESET_PF_C0_0:EXT_RST_N} -value {VCC}
 sd_connect_pins_to_constant -sd_name ${sd_name} -pin_names {CORERESET_PF_C0_0:BANK_x_VDDI_STATUS} -value {VCC}
-sd_connect_pins_to_constant -sd_name ${sd_name} -pin_names {CORERESET_PF_C0_0:BANK_y_VDDI_STATUS} -value {GND}
+sd_connect_pins_to_constant -sd_name ${sd_name} -pin_names {CORERESET_PF_C0_0:BANK_y_VDDI_STATUS} -value {VCC}
 sd_connect_pins_to_constant -sd_name ${sd_name} -pin_names {CORERESET_PF_C0_0:SS_BUSY} -value {GND}
-sd_connect_pins_to_constant -sd_name ${sd_name} -pin_names {CORERESET_PF_C0_0:INIT_DONE} -value {VCC}
 sd_connect_pins_to_constant -sd_name ${sd_name} -pin_names {CORERESET_PF_C0_0:FF_US_RESTORE} -value {GND}
-sd_connect_pins_to_constant -sd_name ${sd_name} -pin_names {CORERESET_PF_C0_0:FPGA_POR_N} -value {VCC}
+sd_mark_pins_unused -sd_name ${sd_name} -pin_names {CORERESET_PF_C0_0:PLL_POWERDOWN_B}
 
 
 
-# Add CORERESET_PF_C2_0 instance
-sd_instantiate_component -sd_name ${sd_name} -component_name {CORERESET_PF_C2} -instance_name {CORERESET_PF_C2_0}
-sd_connect_pins_to_constant -sd_name ${sd_name} -pin_names {CORERESET_PF_C2_0:EXT_RST_N} -value {VCC}
-sd_connect_pins_to_constant -sd_name ${sd_name} -pin_names {CORERESET_PF_C2_0:BANK_x_VDDI_STATUS} -value {VCC}
-sd_connect_pins_to_constant -sd_name ${sd_name} -pin_names {CORERESET_PF_C2_0:BANK_y_VDDI_STATUS} -value {GND}
-sd_connect_pins_to_constant -sd_name ${sd_name} -pin_names {CORERESET_PF_C2_0:SS_BUSY} -value {GND}
-sd_connect_pins_to_constant -sd_name ${sd_name} -pin_names {CORERESET_PF_C2_0:INIT_DONE} -value {VCC}
-sd_connect_pins_to_constant -sd_name ${sd_name} -pin_names {CORERESET_PF_C2_0:FF_US_RESTORE} -value {GND}
-sd_connect_pins_to_constant -sd_name ${sd_name} -pin_names {CORERESET_PF_C2_0:FPGA_POR_N} -value {VCC}
+# Add CORERESET_PF_C1_0 instance
+sd_instantiate_component -sd_name ${sd_name} -component_name {CORERESET_PF_C1} -instance_name {CORERESET_PF_C1_0}
+sd_connect_pins_to_constant -sd_name ${sd_name} -pin_names {CORERESET_PF_C1_0:EXT_RST_N} -value {VCC}
+sd_connect_pins_to_constant -sd_name ${sd_name} -pin_names {CORERESET_PF_C1_0:BANK_x_VDDI_STATUS} -value {VCC}
+sd_connect_pins_to_constant -sd_name ${sd_name} -pin_names {CORERESET_PF_C1_0:BANK_y_VDDI_STATUS} -value {VCC}
+sd_connect_pins_to_constant -sd_name ${sd_name} -pin_names {CORERESET_PF_C1_0:SS_BUSY} -value {GND}
+sd_connect_pins_to_constant -sd_name ${sd_name} -pin_names {CORERESET_PF_C1_0:FF_US_RESTORE} -value {GND}
+sd_mark_pins_unused -sd_name ${sd_name} -pin_names {CORERESET_PF_C1_0:PLL_POWERDOWN_B}
 
 
 
@@ -49,17 +55,26 @@ sd_connect_pins_to_constant -sd_name ${sd_name} -pin_names {CORERESET_PF_C2_0:FP
 sd_instantiate_component -sd_name ${sd_name} -component_name {CORERESET_PF_C3} -instance_name {CORERESET_PF_C3_0}
 sd_connect_pins_to_constant -sd_name ${sd_name} -pin_names {CORERESET_PF_C3_0:EXT_RST_N} -value {VCC}
 sd_connect_pins_to_constant -sd_name ${sd_name} -pin_names {CORERESET_PF_C3_0:BANK_x_VDDI_STATUS} -value {VCC}
-sd_connect_pins_to_constant -sd_name ${sd_name} -pin_names {CORERESET_PF_C3_0:BANK_y_VDDI_STATUS} -value {GND}
+sd_connect_pins_to_constant -sd_name ${sd_name} -pin_names {CORERESET_PF_C3_0:BANK_y_VDDI_STATUS} -value {VCC}
 sd_connect_pins_to_constant -sd_name ${sd_name} -pin_names {CORERESET_PF_C3_0:SS_BUSY} -value {GND}
-sd_connect_pins_to_constant -sd_name ${sd_name} -pin_names {CORERESET_PF_C3_0:INIT_DONE} -value {VCC}
 sd_connect_pins_to_constant -sd_name ${sd_name} -pin_names {CORERESET_PF_C3_0:FF_US_RESTORE} -value {GND}
-sd_connect_pins_to_constant -sd_name ${sd_name} -pin_names {CORERESET_PF_C3_0:FPGA_POR_N} -value {VCC}
+sd_mark_pins_unused -sd_name ${sd_name} -pin_names {CORERESET_PF_C3_0:PLL_POWERDOWN_B}
+
+
+
+# Add CORERESET_PF_C4_0 instance
+sd_instantiate_component -sd_name ${sd_name} -component_name {CORERESET_PF_C4} -instance_name {CORERESET_PF_C4_0}
+sd_connect_pins_to_constant -sd_name ${sd_name} -pin_names {CORERESET_PF_C4_0:EXT_RST_N} -value {VCC}
+sd_connect_pins_to_constant -sd_name ${sd_name} -pin_names {CORERESET_PF_C4_0:BANK_x_VDDI_STATUS} -value {VCC}
+sd_connect_pins_to_constant -sd_name ${sd_name} -pin_names {CORERESET_PF_C4_0:BANK_y_VDDI_STATUS} -value {VCC}
+sd_connect_pins_to_constant -sd_name ${sd_name} -pin_names {CORERESET_PF_C4_0:SS_BUSY} -value {GND}
+sd_connect_pins_to_constant -sd_name ${sd_name} -pin_names {CORERESET_PF_C4_0:FF_US_RESTORE} -value {GND}
+sd_mark_pins_unused -sd_name ${sd_name} -pin_names {CORERESET_PF_C4_0:PLL_POWERDOWN_B}
 
 
 
 # Add PF_INIT_MONITOR_C0_0 instance
 sd_instantiate_component -sd_name ${sd_name} -component_name {PF_INIT_MONITOR_C0} -instance_name {PF_INIT_MONITOR_C0_0}
-sd_mark_pins_unused -sd_name ${sd_name} -pin_names {PF_INIT_MONITOR_C0_0:FABRIC_POR_N}
 sd_mark_pins_unused -sd_name ${sd_name} -pin_names {PF_INIT_MONITOR_C0_0:PCIE_INIT_DONE}
 sd_mark_pins_unused -sd_name ${sd_name} -pin_names {PF_INIT_MONITOR_C0_0:USRAM_INIT_DONE}
 sd_mark_pins_unused -sd_name ${sd_name} -pin_names {PF_INIT_MONITOR_C0_0:SRAM_INIT_DONE}
@@ -74,16 +89,23 @@ sd_mark_pins_unused -sd_name ${sd_name} -pin_names {PF_INIT_MONITOR_C0_0:AUTOCAL
 
 
 # Add scalar net connections
-sd_connect_pins -sd_name ${sd_name} -pin_names {"CLK_1" "CORERESET_PF_C2_0:CLK" }
-sd_connect_pins -sd_name ${sd_name} -pin_names {"CLK_2" "CORERESET_PF_C3_0:CLK" }
-sd_connect_pins -sd_name ${sd_name} -pin_names {"CORERESET_PF_C0_0:CLK" "PIX_CLK" }
-sd_connect_pins -sd_name ${sd_name} -pin_names {"CORERESET_PF_C0_0:FABRIC_RESET_N" "FABRIC_RESET_retimer" }
-sd_connect_pins -sd_name ${sd_name} -pin_names {"CORERESET_PF_C0_0:PLL_LOCK" "PIX_PLL_LOCK" }
-sd_connect_pins -sd_name ${sd_name} -pin_names {"CORERESET_PF_C2_0:FABRIC_RESET_N" "FABRIC_RESET_N_1" }
-sd_connect_pins -sd_name ${sd_name} -pin_names {"CORERESET_PF_C2_0:PLL_LOCK" "PLL_LOCK_0" }
-sd_connect_pins -sd_name ${sd_name} -pin_names {"CORERESET_PF_C3_0:FABRIC_RESET_N" "FABRIC_RESET_N_2" }
-sd_connect_pins -sd_name ${sd_name} -pin_names {"CORERESET_PF_C3_0:PLL_LOCK" "PLL_LOCK_2" }
-sd_connect_pins -sd_name ${sd_name} -pin_names {"DEVICE_INIT_DONE" "PF_INIT_MONITOR_C0_0:DEVICE_INIT_DONE" }
+sd_connect_pins -sd_name ${sd_name} -pin_names {"AND2_0:A" "RX_READY" }
+sd_connect_pins -sd_name ${sd_name} -pin_names {"AND2_0:B" "DP_RX_XCVR_CLK_PLL" }
+sd_connect_pins -sd_name ${sd_name} -pin_names {"AND2_0:Y" "CORERESET_PF_C4_0:PLL_LOCK" }
+sd_connect_pins -sd_name ${sd_name} -pin_names {"CORERESET_PF_C0_0:CLK" "HDMI_TX_XCVR_CLK" }
+sd_connect_pins -sd_name ${sd_name} -pin_names {"CORERESET_PF_C0_0:EXT_RST_N" "EXT_RST_N" }
+sd_connect_pins -sd_name ${sd_name} -pin_names {"CORERESET_PF_C0_0:FABRIC_RESET_N" "HDMI_TX_FABRIC_RESET_N_I" }
+sd_connect_pins -sd_name ${sd_name} -pin_names {"CORERESET_PF_C0_0:FPGA_POR_N" "CORERESET_PF_C1_0:FPGA_POR_N" "CORERESET_PF_C3_0:FPGA_POR_N" "CORERESET_PF_C4_0:FPGA_POR_N" "PF_INIT_MONITOR_C0_0:FABRIC_POR_N" }
+sd_connect_pins -sd_name ${sd_name} -pin_names {"CORERESET_PF_C0_0:INIT_DONE" "CORERESET_PF_C1_0:INIT_DONE" "CORERESET_PF_C3_0:INIT_DONE" "CORERESET_PF_C4_0:INIT_DONE" "PF_INIT_MONITOR_C0_0:DEVICE_INIT_DONE" }
+sd_connect_pins -sd_name ${sd_name} -pin_names {"CORERESET_PF_C0_0:PLL_LOCK" "HDMI_TX_CLK_PLL" }
+sd_connect_pins -sd_name ${sd_name} -pin_names {"CORERESET_PF_C1_0:CLK" "DP_RX_PIXEL_CLK_I" }
+sd_connect_pins -sd_name ${sd_name} -pin_names {"CORERESET_PF_C1_0:FABRIC_RESET_N" "DP_RX_PIXEL_RESET_N_I" }
+sd_connect_pins -sd_name ${sd_name} -pin_names {"CORERESET_PF_C1_0:PLL_LOCK" "DP_RX_PIX_CLK_PLL" }
+sd_connect_pins -sd_name ${sd_name} -pin_names {"CORERESET_PF_C3_0:CLK" "PCLK" }
+sd_connect_pins -sd_name ${sd_name} -pin_names {"CORERESET_PF_C3_0:FABRIC_RESET_N" "PRSTN_I" }
+sd_connect_pins -sd_name ${sd_name} -pin_names {"CORERESET_PF_C3_0:PLL_LOCK" "PCLK_PLL" }
+sd_connect_pins -sd_name ${sd_name} -pin_names {"CORERESET_PF_C4_0:CLK" "DP_RX_XCVR_CLK" }
+sd_connect_pins -sd_name ${sd_name} -pin_names {"CORERESET_PF_C4_0:FABRIC_RESET_N" "DP_RX_FABRIC_RESET_N_I" }
 sd_connect_pins -sd_name ${sd_name} -pin_names {"PF_INIT_MONITOR_C0_0:XCVR_INIT_DONE" "XCVR_INIT_DONE" }
 
 

@@ -38,10 +38,16 @@ input                           clk_i                   ;        // input clock
 input                           rst_n_i                 ;		 // active low asynchronous reset input 
 output                          rst_n_o                 ; 		 // active low reset output
 
+/************************************************************************************************************
+ Wire and Register declarations
+************************************************************************************************************/
 reg                             rst_n_o                 ;
 reg                             reg0                    ;
 reg                             reg1                    ;
-// Registering the Resets
+/************************************************************************************************************
+ Synchronous blocks
+************************************************************************************************************/
+// Dual-FF reset synchronizer on clk_i (DP Rx domain): async-assert, sync-deassert of rst_n_o after rst_n_i releases.
 always @(posedge clk_i or negedge rst_n_i) begin
     if(rst_n_i == 1'b0) begin
         reg0    <= 1'd0 ;

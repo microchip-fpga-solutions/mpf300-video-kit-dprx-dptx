@@ -28,7 +28,7 @@ run_tool_wrapper "run_tool -name SYNTHESIZE"
 configure_tool -name {PLACEROUTE} \
 	 -params {DELAY_ANALYSIS:MAX} \
 	 -params EFFORT_LEVEL:$Effort_Level \
-	 -params {GB_DEMOTION:false} \
+	 -params {GB_DEMOTION:true} \
 	 -params {INCRPLACEANDROUTE:false} \
 	 -params {IOREG_COMBINING:false} \
 	 -params {MULTI_PASS_CRITERIA:VIOLATIONS} \

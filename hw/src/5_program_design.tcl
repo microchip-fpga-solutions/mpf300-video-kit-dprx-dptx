@@ -2,7 +2,7 @@
 run_tool_wrapper "run_tool -name {GENERATEPROGRAMMINGDATA} "
 
 #load MiV hex file
-configure_ram -cfg_file {./src/cfg/SNVM_DPRX_DPTX.cfg}
+configure_ram -cfg_file {./src/cfg/SNVM_DPRX_DPTX_HDMITX.cfg}
 
 configure_design_initialization_data -second_stage_start_address {0x00000000} \
     -third_stage_uprom_start_address {0x00000000} \
@@ -41,7 +41,7 @@ save_project
 
 # Programming job files can be imported in FlasPro Express standalone for programming the device
 export_prog_job \
-	-job_file_name {dprx_dptx_passthrough} \
+	-job_file_name {dprx_dptx_hdmi_passthrough} \
 	-export_dir ${PrjLocation}/designer/Passthrough_top/export \
 	-bitstream_file_type {TRUSTED_FACILITY} \
 	-bitstream_file_components {FABRIC SNVM} \

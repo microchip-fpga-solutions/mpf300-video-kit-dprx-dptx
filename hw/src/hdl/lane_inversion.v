@@ -25,69 +25,51 @@
 ***************************************************************************************************************************/
 `timescale 1ns/1ns
 
-module dprx_10b_lane_mux(
-    lane_0_clk_i            ,
-    lane_1_clk_i            ,
-    lane_2_clk_i            ,
-    lane_3_clk_i            ,
-    lane_0_rst_n_i          ,
-    lane_1_rst_n_i          ,
-    lane_2_rst_n_i          ,
-    lane_3_rst_n_i          ,
-    lane0_din_i             ,
-    lane1_din_i             ,
-    lane2_din_i             ,
-    lane3_din_i             ,
-    lane0_dout_o            ,
-    lane1_dout_o            ,
-    lane2_dout_o            ,
-    lane3_dout_o             
-) ;
+module dprx_10b_lane_mux
+	(
+		input                           lane_0_clk_i      ,							// input clock
+		input                           lane_1_clk_i      ,							// input clock
+		input                           lane_2_clk_i      ,							// input clock
+		input                           lane_3_clk_i      ,							// input clock
+		input                           lane_0_rst_n_i    ,							// active low reseet input
+		input                           lane_1_rst_n_i    ,							// active low reseet input
+		input                           lane_2_rst_n_i    ,							// active low reseet input
+		input                           lane_3_rst_n_i    ,							// active low reseet input
+		input   		[39 : 0]        lane0_din_i       ,							// lane0 data input 
+		input   		[39 : 0]        lane1_din_i       ,							// lane1 data input  
+		input   		[39 : 0]        lane2_din_i       ,							// lane2 data input 
+		input   		[39 : 0]        lane3_din_i       ,							// lane3 data input  
+		output  reg 	[39 : 0]        lane0_dout_o      ,							// lane0 data output  
+		output  reg 	[39 : 0]        lane1_dout_o      ,							// lane1 data output  
+		output  reg 	[39 : 0]        lane2_dout_o      ,							// lane2 data output
+		output  reg 	[39 : 0]        lane3_dout_o      							// lane3 data output
+	) ;
 
-// ---------------------------------------------------------------------------
-// ports
-// ---------------------------------------------------------------------------
-input                           lane_0_clk_i            ;							// input clock
-input                           lane_1_clk_i            ;							// input clock
-input                           lane_2_clk_i            ;							// input clock
-input                           lane_3_clk_i            ;							// input clock
-input                           lane_0_rst_n_i          ;							// active low reseet input
-input                           lane_1_rst_n_i          ;							// active low reseet input
-input                           lane_2_rst_n_i          ;							// active low reseet input
-input                           lane_3_rst_n_i          ;							// active low reseet input
-input   [39 : 0]                lane0_din_i             ;							// lane0 data input 
-input   [39 : 0]                lane1_din_i             ;							// lane1 data input  
-input   [39 : 0]                lane2_din_i             ;							// lane2 data input 
-input   [39 : 0]                lane3_din_i             ;							// lane3 data input  
-output  [39 : 0]                lane0_dout_o            ;							// lane0 data output  
-output  [39 : 0]                lane1_dout_o            ;							// lane1 data output  
-output  [39 : 0]                lane2_dout_o            ;							// lane2 data output
-output  [39 : 0]                lane3_dout_o            ;							// lane3 data output
-
-reg     [39 : 0]                lane0_dout_o            ;
-reg     [39 : 0]                lane1_dout_o            ;
-reg     [39 : 0]                lane2_dout_o            ;
-reg     [39 : 0]                lane3_dout_o            ;
-
-
+/************************************************************************************************************
+ Synchronous blocks
+************************************************************************************************************/
+// Lane 0: register and bit-invert lane0_din_i on its recovered lane-0 clock, output lane0_dout_o.
 always @(posedge lane_0_clk_i or negedge lane_0_rst_n_i) begin
     if(lane_0_rst_n_i == 1'b0) 
         lane0_dout_o <= 40'd0 ;
     else
         lane0_dout_o <= ~lane0_din_i ;
 end
+// Lane 1: register and bit-invert lane1_din_i on its recovered lane-1 clock, output lane1_dout_o.
 always @(posedge lane_1_clk_i or negedge lane_1_rst_n_i) begin
     if(lane_1_rst_n_i == 1'b0) 
         lane1_dout_o <= 40'd0 ;
     else
         lane1_dout_o <= ~lane1_din_i ;
 end
+// Lane 2: register and bit-invert lane2_din_i on its recovered lane-2 clock, output lane2_dout_o.
 always @(posedge lane_2_clk_i or negedge lane_2_rst_n_i) begin
     if(lane_2_rst_n_i == 1'b0) 
         lane2_dout_o <= 40'd0 ;
     else
         lane2_dout_o <= ~lane2_din_i ;
 end
+// Lane 3: register and bit-invert lane3_din_i on its recovered lane-3 clock, output lane3_dout_o.
 always @(posedge lane_3_clk_i or negedge lane_3_rst_n_i) begin
     if(lane_3_rst_n_i == 1'b0) 
         lane3_dout_o <= 40'd0 ;

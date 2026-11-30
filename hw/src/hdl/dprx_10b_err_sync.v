@@ -24,38 +24,32 @@
  ON ALL CLAIMS RELATED TO THE SOFTWARE WILL NOT EXCEED AMOUNT OF FEES, IF ANY, YOU PAID DIRECTLY TO MICROCHIP FOR THIS 
  SOFTWARE.
 ***************************************************************************************************************************/
-module dprx_10b_err_sync (
-    dpclk_i                 ,
-    dprst_n_i               ,
-    pclk_i                  ,
-    prst_n_i                ,
-    aligned_i               ,
-    b_cerr_i                ,
-    code_err_i              ,
-    rxerr_i                 ,
-    rderr_i                 ,
-    sync_err_o               
-) ;
+module dprx_10b_err_sync 
+	(
+		input                           dpclk_i    ,        // Display port input clock 
+		input                           dprst_n_i  ,        // Dispaly port actice low reset
+		input                           pclk_i     ,		// pixel clock input 
+		input                           prst_n_i   ,		// pixel active low reset input 
+		input                           aligned_i  ,        // input aligned 
+		input      		[3  : 0]        b_cerr_i   ,        // b_cerr input 
+		input      		[3  : 0]        code_err_i ,        // code error input 
+		input      		[3  : 0]        rderr_i    ,		// read error input 
+		input                           rxerr_i    ,		// receiver error input 
+		output     reg                  sync_err_o 		    // sync error output 
+               
+	) ;
 
-// ---------------------------------------------------------------------------
-// ports
-// ---------------------------------------------------------------------------
-input                               dpclk_i                 ;                    // Display port input clock 
-input                               dprst_n_i               ;                    // Dispaly port actice low reset
-input                               pclk_i                  ;					 // pixel clock input 
-input                               prst_n_i                ;					 // pixel active low reset input 
-input                               aligned_i               ;                    // input aligned 
-input      [3  : 0]                 b_cerr_i                ;                    // b_cerr input 
-input      [3  : 0]                 code_err_i              ;                    // code error input 
-input      [3  : 0]                 rderr_i                 ;					 // read error input 
-input                               rxerr_i                 ;					 // receiver error input 
-output                              sync_err_o              ;					 // sync error output 
+/************************************************************************************************************
+ Wire and Register declarations
+************************************************************************************************************/
+ reg                                 err                     ;
+ reg                                 err_1dly                ;
+ reg                                 err_2dly                ;
 
-reg                                 sync_err_o              ;
-reg                                 err                     ;
-reg                                 err_1dly                ;
-reg                                 err_2dly                ;
-
+/************************************************************************************************************
+ Synchronous blocks
+************************************************************************************************************/
+// Lane-error OR gate on dpclk_i: fuses misalignment, b_cerr, 10b code error, running-disparity error and rxerr into a single err flag.
 always @(posedge dpclk_i or negedge dprst_n_i) begin
     if(dprst_n_i == 1'b0) 
         err <= 1'd0 ;
@@ -63,6 +57,7 @@ always @(posedge dpclk_i or negedge dprst_n_i) begin
         err <= (!aligned_i) | (|b_cerr_i) | (code_err_i!=4'b1111) | (|rderr_i) | rxerr_i ;
 end
 
+// Three-stage synchronizer on pclk_i: resample err into the pixel-clock domain via err_1dly / err_2dly, driving sync_err_o.
 always @(posedge pclk_i or negedge prst_n_i) begin
     if(prst_n_i == 1'b0) begin
         err_1dly    <= 1'd0 ;

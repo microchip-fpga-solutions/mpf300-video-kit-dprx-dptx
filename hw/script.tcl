@@ -1,5 +1,5 @@
 source ./common/common.tcl
-set Prjname "mpf_dprx_dptx_v2025p2_df"
+set Prjname "mpf_dprx_dptx_hdmi_v2026p1"
 set PrjLocation "./$Prjname"
 
 
@@ -7,7 +7,7 @@ set PrjLocation "./$Prjname"
 set SimTime 100us
 set Effort_Level false
 set Multi_Pass_Layout false
-set Repair_Min_Delay true
+set Repair_Min_Delay false
 
 # Remove existing project if present
 file delete -force ${PrjLocation}
@@ -36,7 +36,9 @@ puts "Project created successfully"
 # the version variables; braces would pass the literal text "$COREAPB3ver".
 download_core -vlnv "Actel:DirectCore:COREAHBL2AHBL_BRIDGE:$COREAHBL2AHBL_BRIDGEver" -location $DirectCoreRepo
 download_core -vlnv "Actel:DirectCore:COREAHBTOAPB3:$COREAHBTOAPB3ver" -location $DirectCoreRepo
+download_core -vlnv "Actel:DirectCore:COREAXI4INTERCONNECT:$COREAXI4INTERCONNECTver" -location $DirectCoreRepo
 download_core -vlnv "Actel:DirectCore:COREAXITOAHBL:$COREAXITOAHBLver" -location $DirectCoreRepo
+download_core -vlnv "Actel:DirectCore:COREFIFO:$COREFIFOver" -location $DirectCoreRepo
 download_core -vlnv "Actel:DirectCore:COREI2C:$COREI2Cver" -location $DirectCoreRepo
 download_core -vlnv "Actel:DirectCore:COREJTAGDEBUG:$COREJTAGDEBUGver" -location $DirectCoreRepo
 download_core -vlnv "Actel:DirectCore:CORERESET_PF:$CORERESET_PFver" -location $DirectCoreRepo
@@ -49,10 +51,12 @@ download_core -vlnv "Actel:SgCore:PF_CCC:$PF_CCCver" -location $SgCoreRepo
 download_core -vlnv "Actel:SgCore:PF_CRYPTO:$PF_CRYPTOver" -location $SgCoreRepo
 download_core -vlnv "Actel:SgCore:PF_DRI:$PF_DRIver" -location $SgCoreRepo
 download_core -vlnv "Actel:SgCore:PF_INIT_MONITOR:$PF_INIT_MONITORver" -location $SgCoreRepo
+download_core -vlnv "Actel:SgCore:PF_SYSTEM_SERVICES:$PF_SYSTEM_SERVICESver" -location $SgCoreRepo
 download_core -vlnv "Actel:SgCore:PF_TX_PLL:$PF_TX_PLLver" -location $SgCoreRepo
 download_core -vlnv "Actel:SgCore:PF_XCVR_REF_CLK:$PF_XCVR_REF_CLKver" -location $SgCoreRepo
 download_core -vlnv "Actel:SystemBuilder:PF_SRAM_AHBL_AXI:$PF_SRAM_AHBL_AXIver" -location $SgCoreRepo
 download_core -vlnv "Actel:SystemBuilder:PF_XCVR_ERM:$PF_XCVR_ERMver" -location $SgCoreRepo
+download_core -vlnv "Microchip:SolutionCore:HDMI_TX:$HDMI_TXver" -location $DirectCoreRepo
 download_core -vlnv "Microchip:SolutionCore:dp_receiver:$dp_receiverver" -location $DirectCoreRepo
 download_core -vlnv "Microchip:SolutionCore:dp_transmitter:$dp_transmitterver" -location $DirectCoreRepo
 download_core -vlnv "Microsemi:MiV:MIV_RV32:$MIV_RV32ver" -location $DirectCoreRepo

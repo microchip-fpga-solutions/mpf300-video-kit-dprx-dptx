@@ -2,11 +2,11 @@
 
 # User I/O Constraints file 
 
-# Version: 2025.1 2025.1.0.14
+# Version: 2026.1 2026.1.0.17
 
 # Family: PolarFire , Die: MPF300T , Package: FCG1152
 
-# Date generated: Wed Jan 28 17:37:04 2026 
+# Date generated: Tue Sep 22 15:34:52 2026 
 
 
 # 
@@ -26,13 +26,13 @@
 # 
 
 set_io -port_name CAM1_SCL  \
-    -pin_name A18           \
+    -pin_name M22           \
     -fixed true             \
     -DIRECTION INOUT
 
 
 set_io -port_name CAM1_SDA  \
-    -pin_name J20           \
+    -pin_name M23           \
     -fixed true             \
     -DIRECTION INOUT
 
@@ -43,10 +43,10 @@ set_io -port_name CAM_CLK_EN  \
     -DIRECTION OUTPUT
 
 
-set_io -port_name CLK_50  \
-    -pin_name AL26        \
-    -fixed true           \
-    -DIRECTION INPUT
+#set_io -port_name CLK_50  \
+    #-pin_name AL26        \
+    #-fixed true           \
+    #-DIRECTION INPUT
 
 
 set_io -port_name CLK_IN  \
@@ -167,14 +167,24 @@ set_io -port_name LANE0_RXD_P  \
     -DIRECTION INPUT
 
 
-#set_io -port_name LANE0_TXD_N  \
-    #-pin_name N32              \
-    #-DIRECTION OUTPUT
-#
-#
-#set_io -port_name LANE0_TXD_P  \
-    #-pin_name N31              \
-    #-DIRECTION OUTPUT
+set_io -port_name LANE0_TXD_N  \
+    -pin_name N32              \
+    -DIRECTION OUTPUT
+
+
+set_io -port_name LANE0_TXD_N_0  \
+    -pin_name AD34               \
+    -DIRECTION OUTPUT
+
+
+set_io -port_name LANE0_TXD_P  \
+    -pin_name N31              \
+    -DIRECTION OUTPUT
+
+
+set_io -port_name LANE0_TXD_P_0  \
+    -pin_name AD33               \
+    -DIRECTION OUTPUT
 
 
 set_io -port_name LANE1_RXD_N  \
@@ -187,14 +197,24 @@ set_io -port_name LANE1_RXD_P  \
     -DIRECTION INPUT
 
 
-#set_io -port_name LANE1_TXD_N  \
-    #-pin_name P34              \
-    #-DIRECTION OUTPUT
-#
-#
-#set_io -port_name LANE1_TXD_P  \
-    #-pin_name P33              \
-    #-DIRECTION OUTPUT
+set_io -port_name LANE1_TXD_N  \
+    -pin_name P34              \
+    -DIRECTION OUTPUT
+
+
+set_io -port_name LANE1_TXD_N_0  \
+    -pin_name AE32               \
+    -DIRECTION OUTPUT
+
+
+set_io -port_name LANE1_TXD_P  \
+    -pin_name P33              \
+    -DIRECTION OUTPUT
+
+
+set_io -port_name LANE1_TXD_P_0  \
+    -pin_name AE31               \
+    -DIRECTION OUTPUT
 
 
 set_io -port_name LANE2_RXD_N  \
@@ -207,14 +227,24 @@ set_io -port_name LANE2_RXD_P  \
     -DIRECTION INPUT
 
 
-#set_io -port_name LANE2_TXD_N  \
-    #-pin_name T34              \
-    #-DIRECTION OUTPUT
-#
-#
-#set_io -port_name LANE2_TXD_P  \
-    #-pin_name T33              \
-    #-DIRECTION OUTPUT
+set_io -port_name LANE2_TXD_N  \
+    -pin_name T34              \
+    -DIRECTION OUTPUT
+
+
+set_io -port_name LANE2_TXD_N_0  \
+    -pin_name AF34               \
+    -DIRECTION OUTPUT
+
+
+set_io -port_name LANE2_TXD_P  \
+    -pin_name T33              \
+    -DIRECTION OUTPUT
+
+
+set_io -port_name LANE2_TXD_P_0  \
+    -pin_name AF33               \
+    -DIRECTION OUTPUT
 
 
 set_io -port_name LANE3_RXD_N  \
@@ -227,18 +257,33 @@ set_io -port_name LANE3_RXD_P  \
     -DIRECTION INPUT
 
 
-#set_io -port_name LANE3_TXD_N  \
-    #-pin_name U32              \
-    #-DIRECTION OUTPUT
-#
-#
-#set_io -port_name LANE3_TXD_P  \
-    #-pin_name U31              \
-    #-DIRECTION OUTPUT
+set_io -port_name LANE3_TXD_N  \
+    -pin_name U32              \
+    -DIRECTION OUTPUT
+
+
+set_io -port_name LANE3_TXD_N_0  \
+    -pin_name AH34               \
+    -DIRECTION OUTPUT
+
+
+set_io -port_name LANE3_TXD_P  \
+    -pin_name U31              \
+    -DIRECTION OUTPUT
+
+
+set_io -port_name LANE3_TXD_P_0  \
+    -pin_name AH33               \
+    -DIRECTION OUTPUT
 
 
 set_io -port_name REF_CLK_PAD_N  \
     -pin_name N28                \
+    -DIRECTION INPUT
+
+
+set_io -port_name REF_CLK_PAD_N_0  \
+    -pin_name AF30                 \
     -DIRECTION INPUT
 
 
@@ -247,28 +292,37 @@ set_io -port_name REF_CLK_PAD_P  \
     -DIRECTION INPUT
 
 
-set_io -port_name TCK  \
-    -pin_name J10      \
+set_io -port_name REF_CLK_PAD_P_0  \
+    -pin_name AF29                 \
     -DIRECTION INPUT
 
-
-set_io -port_name TDI  \
-    -pin_name K11      \
+set_io -port_name HPD_I  \
+    -pin_name L22        \
+    -fixed true          \
     -DIRECTION INPUT
-
-
-set_io -port_name TDO  \
-    -pin_name K9       \
-    -DIRECTION OUTPUT
-
-
-set_io -port_name TMS  \
-    -pin_name J9       \
-    -DIRECTION INPUT
-
-
-set_io -port_name TRSTB  \
-    -pin_name N14        \
-    -DIRECTION INPUT
+	
+#set_io -port_name TCK  \
+    #-pin_name J10      \
+    #-DIRECTION INPUT
+#
+#
+#set_io -port_name TDI  \
+    #-pin_name K11      \
+    #-DIRECTION INPUT
+#
+#
+#set_io -port_name TDO  \
+    #-pin_name K9       \
+    #-DIRECTION OUTPUT
+#
+#
+#set_io -port_name TMS  \
+    #-pin_name J9       \
+    #-DIRECTION INPUT
+#
+#
+#set_io -port_name TRSTB  \
+    #-pin_name N14        \
+    #-DIRECTION INPUT
 
 

@@ -7,7 +7,7 @@ create_and_configure_core -core_vlnv "Actel:DirectCore:COREAXITOAHBL:$COREAXITOA
 "ASYNC_CLOCKS:false"  \
 "AXI_DWIDTH:32"  \
 "AXI_INTERFACE:1"  \
-"AXI_SEL_MM_S:1"  \
+"AXI_SEL_MM_S:0"  \
 "EXPOSE_WID:false"  \
 "ID_WIDTH:4"  \
 "NO_BURST_TRANS:false"  \
